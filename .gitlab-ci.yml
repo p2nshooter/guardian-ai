@@ -948,7 +948,6 @@ deploy-workers:
       }
 
       deploy_worker "cloudflare"         "Main Worker"
-      deploy_worker "cloudflare-workers" "AutoPost Worker"    "wrangler-autopost.toml"
       deploy_worker "cloudflare-workers" "Threat Intel Worker" "wrangler-threat-intel.toml"
 
       echo ""
