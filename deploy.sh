@@ -41,7 +41,6 @@ fi
 if $DO_WORKERS; then
   info "Deploy CF Workers..."
   cd cloudflare && wrangler deploy --env production && cd ..
-  cd cloudflare-workers && wrangler deploy --config wrangler-autopost.toml && cd ..
 
   info "Upload threat feed → R2..."
   wrangler r2 object put guardian-threat-feed/malicious_ips.json     --file=threat-feed/malicious_ips.json     --content-type=application/json

@@ -72,9 +72,6 @@ info "Step 3/4 — Deploy Cloudflare Workers..."
 if [ -f cloudflare/wrangler.toml ]; then
   cd cloudflare && wrangler deploy 2>/dev/null && ok "CF Worker (cloudflare/) deployed" || warn "CF Worker skip" ; cd ..
 fi
-if [ -f cloudflare-workers/wrangler-autopost.toml ]; then
-  cd cloudflare-workers && wrangler deploy --config wrangler-autopost.toml 2>/dev/null && ok "AutoPost Worker deployed" || warn "AutoPost Worker skip" ; cd ..
-fi
 
 # ── Step 4: Git push → trigger CF Pages build ──────────────────────────────
 info "Step 4/4 — Git push → GitLab (auto-trigger CF Pages deploy)..."
